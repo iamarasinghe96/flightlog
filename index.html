@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CAASL - DRONE APPROVAL - Home</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css" rel="stylesheet">
+    
+    <!-- Fonts: POPPINS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (No Preflight to preserve Bootstrap) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        corePlugins: {
+          preflight: false,
+        },
+      }
+    </script>
+    
+    <!-- Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAbb4Bhgq0iu_OWP-lBz-za0By-KNtV_Ys&libraries=places"></script>
+    
+    <!-- jsPDF for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- QR Code Scanner -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+
+    <style>
+        /* --- CAASL Template Styles Reconstruction (Strict) --- */
+        body {
+            color: #666666;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            background: #dddddd; /* Light Gray Body Background */
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            color: #1388d1; /* Blue Highlight */
+            transition: .3s;
+            text-decoration: none;
+        }
+
+        a:hover, a:active, a:focus {
+            color: #030f27; /* Dark Navy Hover */
+            outline: none;
+            text-decoration: none;
+        }
+
+        /* --- 1. TOP BAR --- */
+        .top-bar {
+            height: auto;
+            background: #ffffff;
+            padding: 15px 0;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        @media (min-width: 992px) {
+            .top-bar {
+                height: 90px;
+                padding: 0 60px;
+                display: flex;
+                align-items: center;
+            }
+            .top-bar .container, .top-bar .container-fluid {
+                padding: 0;
+                width: 100%;
+            }
+        }
+
+        .top-bar .logo {
+            text-align: left;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            height: 60px;
+        }
+
+        .top-bar .logo img {
+            max-width: 100%;
+            max-height: 60px;
+            width: auto;
+        }
+
+        .top-bar .top-bar-item {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .top-bar .top-bar-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .top-bar .top-bar-icon i {
+            font-size: 35px;
+            color: #000000;
+            margin-bottom: 0;
+            line-height: 1;
+        }
+
+        .top-bar .top-bar-text {
+            padding-left: 10px;
+            text-align: left;
+        }
+
+        .top-bar .top-bar-text h3 {
+            margin: 0 0 5px 0;
+            color: #000000;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .top-bar .top-bar-text p {
+            margin: 0;
+            color: #000000;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        @media (max-width: 991.98px) {
+            .top-bar { height: auto; padding: 15px 0; display: block; }
+            .top-bar .logo { justify-content: center; margin-bottom: 15px; } 
+            .top-bar .top-bar-item { justify-content: center; margin-bottom: 15px; }
+            .top-bar .top-bar-text { text-align: left; }
+        }
+
+        /* --- 2. NAV BAR --- */
+        .nav-bar {
+            position: relative;
+            background: #030f27;
+            transition: .3s;
+            z-index: 999;
+            position: sticky;
+            top: 0;
+            width: 100%;
+        }
+        
+        @media (min-width: 992px) {
+            .nav-bar {
+                padding: 0 75px;
+            }
+        }
+
+        .navbar {
+            padding: 15px 0;
+            background: transparent !important;
+        }
+
+        .navbar-brand {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .navbar-brand:hover {
+            color: #1388d1;
+        }
+
+        .navbar-toggler {
+            padding: 5px 10px;
+            border-color: rgba(255,255,255,0.5) !important;
+            cursor: pointer;
+        }
+
+        .navbar-collapse.collapse {
+            visibility: visible !important;
+        }
+
+        .navbar-dark .navbar-nav .nav-link {
+            padding: 10px 15px;
+            color: #ffffff !important;
+            font-size: 15px;
+            font-weight: 400;
+            text-transform: uppercase;
+            outline: none;
+            transition: .3s;
+            cursor: pointer;
+        }
+
+        .navbar-dark .navbar-nav .nav-link:hover,
+        .navbar-dark .navbar-nav .nav-link.active {
+            color: #1388d1 !important;
+        }
+
+        .nav-bar .btn {
+            padding: 8px 20px;
+            margin-left: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            background: transparent;
+            border: 2px solid #ffffff;
+            border-radius: 0;
+            transition: .3s;
+        }
+
+        .nav-bar .btn:hover {
+            color: #030f27;
+            background: #ffffff;
+            border-color: #ffffff;
+        }
+        
+        @media (min-width: 992px) {
+            .navbar-brand {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 991.98px) {
+            .nav-bar { padding: 15px; }
+            .navbar { padding: 0; }
+            .navbar-dark .navbar-nav .nav-link { padding: 10px 0; }
+            .nav-bar .btn { margin: 10px 0 0 0; display: inline-block; }
+        }
+
+        /* --- 3. FOOTER --- */
+        .footer {
+            position: relative;
+            margin-top: 45px;
+            padding-top: 90px;
+            background: #030f27;
+            color: #ffffff;
+        }
+
+        @media (min-width: 992px) {
+            .footer .container-fluid, 
+            .footer-menu .container-fluid, 
+            .copyright .container-fluid {
+                padding-left: 60px;
+                padding-right: 60px;
+            }
+        }
+
+        .footer-contact, 
+        .footer .newsletter, 
+        .footer .footer-link {
+            position: relative;
+            margin-bottom: 45px;
+        }
+
+        .footer h2 {
+            position: relative;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #1388d1;
+            border-bottom: 2px solid #1388d1;
+            display: inline-block;
+            min-width: 60px;
+        }
+
+        .footer p {
+            margin-bottom: 15px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        .footer p i {
+            width: 25px;
+            color: #ffffff;
+        }
+
+        .footer-social {
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            color: #ffffff;
+            font-size: 16px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            margin-right: 5px;
+            transition: .3s;
+        }
+
+        .footer-social a:hover {
+            background: #1388d1;
+            color: #030f27;
+            border-color: #1388d1;
+        }
+
+        .footer-link a {
+            display: block;
+            margin-bottom: 10px;
+            color: #ffffff;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .footer-link a::before {
+            position: relative;
+            content: "\f054";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            margin-right: 10px;
+            font-size: 12px;
+        }
+
+        .footer-link a:hover {
+            color: #1388d1;
+            padding-left: 5px;
+            letter-spacing: 1px;
+        }
+
+        .footer-menu {
+            position: relative;
+            padding: 15px 0;
+            background: #030f27;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .f-menu {
+            font-size: 0;
+            text-align: center;
+        }
+
+        .f-menu a {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 500;
+            margin-right: 15px;
+            padding-right: 15px;
+            border-right: 1px solid rgba(255, 255, 255, .3);
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .f-menu a:last-child {
+            border-right: none;
+            margin-right: 0;
+            padding-right: 0;
+        }
+        
+        .f-menu a:hover {
+            color: #1388d1;
+        }
+
+        .copyright {
+            padding: 30px 15px;
+            font-size: 14px;
+            background: #030f27;
+            color: #ffffff;
+        }
+
+        .copyright p {
+            margin: 0;
+            color: #ffffff;
+            font-weight: 500;
+        }
+        
+        .copyright .text-right {
+            text-align: right;
+        }
+        
+        @media (max-width: 768px) {
+            .copyright .text-right { text-align: center; margin-top: 10px; }
+            .copyright p { text-align: center; }
+        }
+
+        .back-to-top {
+            position: fixed;
+            display: none;
+            background: #1388d1;
+            color: #ffffff;
+            width: 44px;
+            height: 44px;
+            text-align: center;
+            line-height: 1;
+            font-size: 22px;
+            right: 15px;
+            bottom: 15px;
+            padding-top: 11px;
+            z-index: 9;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        
+        .back-to-top:hover {
+            background: #030f27;
+        }
+
+        .gm-style .gm-style-iw-c button.gm-ui-hover-effect {
+            display: none !important;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
+    "vite": "https://aistudiocdn.com/vite@^7.2.7",
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- Top Bar Start -->
+        <div class="top-bar">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-4 col-md-12">
+                        <div class="logo">
+                            <a href="#">
+                                <img src="https://portal.caa.lk/drone/apply-now/img/logo.png" alt="CAASL Logo">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-8 col-md-7 d-none d-lg-block">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="top-bar-item">
+                                    <div class="top-bar-icon"><i class="fa fa-calendar-alt"></i></div>
+                                    <div class="top-bar-text">
+                                        <h3>Visit Us</h3>
+                                        <p>Mon - Fri, 08:30 - 16:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="top-bar-item">
+                                    <div class="top-bar-icon"><i class="fa fa-phone-alt"></i></div>
+                                    <div class="top-bar-text">
+                                        <h3>Call Us</h3>
+                                        <p>+94 112 358 819</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="top-bar-item">
+                                    <div class="top-bar-icon"><i class="fa fa-envelope"></i></div>
+                                    <div class="top-bar-text">
+                                        <h3>Email Us</h3>
+                                        <p>drone@caa.lk</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Top Bar End -->
+
+        <!-- Nav Bar Start -->
+        <div class="nav-bar">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg navbar-dark">
+                    <a href="#" class="navbar-brand">MENU</a>
+                    <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                        <div class="navbar-nav mr-auto">
+                            <a href="https://portal.caa.lk/drone/apply-now/index.html" class="nav-item nav-link">Home</a>
+                            <a href="#pilot-registration" class="nav-item nav-link">Pilot Registration</a>
+                            <a href="#log-flight" class="nav-item nav-link active">Log a flight</a>
+                            <a href="#license-verification" class="nav-item nav-link">License Verification</a>
+                            <a href="#footq" class="nav-item nav-link">Contact</a>
+                        </div>
+                        <div class="ml-auto d-none d-lg-block">
+                            <a class="btn" href="https://portal.caa.lk/drone/apply-now/report.php">Fly My Drone</a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <!-- Nav Bar End -->
+
+        <!-- REACT APP MOUNT POINT -->
+        <div id="root" class="w-full bg-gray-50 min-h-[600px] py-8">
+            <div class="flex justify-center items-center h-full">
+                <span class="text-gray-500 animate-pulse">Loading Application...</span>
+            </div>
+        </div>
+
+        <!-- Footer Start -->
+        <div class="footer wow fadeIn" data-wow-delay="0.3s" id="footq">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="footer-contact">
+                            <h2>CAASL Contact</h2>
+                            <p><i class="fa fa-map-marker-alt"></i>52/1 Minuwangoda Road, Katunayake, Sri Lanka</p>
+                            <p><i class="fa fa-phone-alt"></i>+94 112 358 819</p>
+                            <p><i class="fa fa-envelope"></i>drone@caa.lk</p>
+                            <p><i class="fa fa-envelope"></i>caiuas@caa.lk</p>
+                            
+                            <div class="footer-social">
+                                <a href="https://twitter.com/caaslofficial"><i class="fab fa-twitter"></i></a>
+                                <a href="https://www.facebook.com/caaslofficial"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://www.youtube.com/channel/UC8n2R0z8LnPNHf1DEnjTG9g"><i class="fab fa-youtube"></i></a>
+                                <a href="https://www.instagram.com/caaslofficial/"><i class="fab fa-instagram"></i></a>
+                                <a href="https://www.linkedin.com/company/caasl-civil-aviation-authority-of-sri-lanka/"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6">
+                        <div class="newsletter">
+                            <h2>About</h2>
+                            <p>
+                                Fly your drone in Sri Lanka - CAASL Drone Flying Approvals.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="footer-link">
+                            <h2>Useful Links</h2>
+                            <a href="https://www.icao.int/Pages/default.aspx">International Civil Aviation Organization</a>
+                            <a href="https://www.caa.lk/en/">Civil Aviation Authority of Sri Lanka</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid footer-menu">
+                <div class="f-menu">
+                    <a href="https://portal.caa.lk/drone/apply-now/index.html">Home</a>
+                    <a href="https://portal.caa.lk/drone/apply-now/report.php">Fly My Drone</a>
+                    <a href="#footq">Contact</a>
+                    <a href="https://portal.caa.lk/drone/apply-now/index.html">FQAs</a>
+                </div>
+            </div>
+            <div class="container-fluid copyright">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>© 2022-2023, All Right Reserved.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-right">Designed & Developed By CAASL - IT DIVISION</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+        <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    
+    <script>
+        // Init Template scripts
+        new WOW().init();
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > 100) { $('.back-to-top').fadeIn('slow'); } else { $('.back-to-top').fadeOut('slow'); }
+        });
+        $('.back-to-top').click(function () { $('html, body').animate({scrollTop: 0}, 1500, 'easeInOutExpo'); return false; });
+    </script>
+
+    <!-- React App Entry Point -->
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
